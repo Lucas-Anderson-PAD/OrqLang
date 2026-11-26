@@ -4,7 +4,22 @@ from contextlib import contextmanager
 import keyword
 from typing import Iterator
 
-from .ast_nodes import Bool, Expression, Id, Imprimir, Num, Programa, ServicoCall, Str, VarAssign
+from .ast_nodes import (
+    BinOp,
+    Bool,
+    Expression,
+    Id,
+    Imprimir,
+    Num,
+    Programa,
+    ServicoCall,
+    Str,
+    UnaryOp,
+    VarAssign,
+)
+
+
+_COMPARISON_OPERATORS = {"==", "!=", "<", "<=", ">", ">="}
 
 
 def py_name(name: str) -> str:
@@ -62,8 +77,8 @@ class CodeGenerator:
     def visit_Imprimir(self, node: Imprimir) -> None:
         self.emit(f"print({self.gen_expr(node.expr)})")
 
-    def gen_expr(self, node: Expression) -> str:
-        """Gera a representação Python de uma expressão atômica."""
+    def gen_expr(self, node: Expression, min_prec: int = 1) -> str:
+        """Gera uma expressão preservando a precedência e a estrutura da AST."""
         if isinstance(node, Num):
             return repr(node.value)
         if isinstance(node, Str):
@@ -72,7 +87,31 @@ class CodeGenerator:
             return repr(node.value)
         if isinstance(node, Id):
             return py_name(node.name)
-        raise TypeError(f"expressão da AST não suportada: {type(node).__name__}")
+        if isinstance(node, UnaryOp):
+            precedence = 4
+            expression = f"{node.op}{self.gen_expr(node.operand, 5)}"
+        elif isinstance(node, BinOp):
+            if node.op in _COMPARISON_OPERATORS:
+                precedence = 1
+                left = self.gen_expr(node.left, 2)
+                right = self.gen_expr(node.right, 2)
+            elif node.op in {"+", "-"}:
+                precedence = 2
+                left = self.gen_expr(node.left, 2)
+                right = self.gen_expr(node.right, 3)
+            elif node.op in {"*", "/"}:
+                precedence = 3
+                left = self.gen_expr(node.left, 3)
+                right = self.gen_expr(node.right, 4)
+            else:
+                raise TypeError(f"operador binário não suportado: {node.op}")
+            expression = f"{left} {node.op} {right}"
+        else:
+            raise TypeError(f"expressão da AST não suportada: {type(node).__name__}")
+
+        if precedence < min_prec:
+            return f"({expression})"
+        return expression
 
 
 def generate(programa: Programa, source_name: str = "<entrada>") -> str:

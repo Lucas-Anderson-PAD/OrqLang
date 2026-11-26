@@ -9,7 +9,18 @@ from typing import Any
 
 import ply.yacc as yacc
 
-from .ast_nodes import Bool, Id, Imprimir, Num, Programa, ServicoCall, Str, VarAssign
+from .ast_nodes import (
+    BinOp,
+    Bool,
+    Id,
+    Imprimir,
+    Num,
+    Programa,
+    ServicoCall,
+    Str,
+    UnaryOp,
+    VarAssign,
+)
 from .errors import OrqError, OrqSyntaxError
 from .lexer import build_lexer, find_column, tokens
 
@@ -76,7 +87,54 @@ def p_saida_opt(p):
 
 
 def p_expr(p):
-    "expr : atomo"
+    "expr : comparacao"
+    p[0] = p[1]
+
+
+def p_comparacao_binary(p):
+    """comparacao : soma EQ soma
+    | soma NE soma
+    | soma LT soma
+    | soma LE soma
+    | soma GT soma
+    | soma GE soma"""
+    p[0] = BinOp(op=p[2], left=p[1], right=p[3])
+
+
+def p_comparacao_soma(p):
+    "comparacao : soma"
+    p[0] = p[1]
+
+
+def p_soma_binary(p):
+    """soma : soma PLUS termo
+    | soma MINUS termo"""
+    p[0] = BinOp(op=p[2], left=p[1], right=p[3])
+
+
+def p_soma_termo(p):
+    "soma : termo"
+    p[0] = p[1]
+
+
+def p_termo_binary(p):
+    """termo : termo TIMES unario
+    | termo DIVIDE unario"""
+    p[0] = BinOp(op=p[2], left=p[1], right=p[3])
+
+
+def p_termo_unario(p):
+    "termo : unario"
+    p[0] = p[1]
+
+
+def p_unario_minus(p):
+    "unario : MINUS unario"
+    p[0] = UnaryOp(op="-", operand=p[2])
+
+
+def p_unario_atomo(p):
+    "unario : atomo"
     p[0] = p[1]
 
 
@@ -103,6 +161,11 @@ def p_atomo_true(p):
 def p_atomo_false(p):
     "atomo : FALSO"
     p[0] = Bool(value=False)
+
+
+def p_atomo_parenthesized(p):
+    "atomo : LPAREN expr RPAREN"
+    p[0] = p[2]
 
 
 def p_empty(p):

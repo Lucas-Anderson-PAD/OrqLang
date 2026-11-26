@@ -32,7 +32,24 @@ class Id:
     name: str
 
 
-Expression = Union[Num, Str, Bool, Id]
+@dataclass
+class BinOp:
+    """Operação binária de uma expressão."""
+
+    op: str
+    left: "Expression"
+    right: "Expression"
+
+
+@dataclass
+class UnaryOp:
+    """Operação unária de uma expressão."""
+
+    op: str
+    operand: "Expression"
+
+
+Expression = Union[Num, Str, Bool, Id, BinOp, UnaryOp]
 
 
 @dataclass
