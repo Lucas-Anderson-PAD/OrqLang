@@ -2,7 +2,7 @@
 
 **Pré-requisitos:** SPEC 00–04 concluídas (precisa de comparações para `SE total >= 150`).
 **Próxima spec:** 06 (Extensão C – repetição).
-**Registro obrigatório:** `tasks/05-ext-b-condicional.md`.
+**Registro obrigatório:** `tasks/execucoes/05-ext-b-condicional.md`.
 
 ## 1. Objetivo
 
@@ -74,10 +74,10 @@ else:
 
 ## 6. Arquivos
 
-- alterar `orqc/parser.py`, `orqc/ast_nodes.py`, `orqc/codegen.py`
+- alterar `src/orqc/parser.py`, `src/orqc/ast_nodes.py`, `src/orqc/codegen.py`
 - criar `tests/test_conditional.py`
 - criar `tests/orq/valid/exemplo_enunciado.orq` (cópia do exemplo completo da seção 7) com `.esperado.txt` (`180.0`)
-- criar `tasks/05-ext-b-condicional.md`
+- criar `tasks/execucoes/05-ext-b-condicional.md`
 
 ## 7. Casos de teste (`tests/test_conditional.py`)
 
@@ -151,7 +151,7 @@ Para cada caso, `a` e `b` entram via `VAR a = 1` etc. no início do programa de 
 | `SE x == ENTAO …` | operador sem operando na condição |
 
 ### 7.4 Exemplo do enunciado (ponta a ponta)
-`python -m orqc tests/orq/valid/exemplo_enunciado.orq --run --kit-root .` com o **runtime real** deve imprimir `180.0`.
+`PYTHONPATH=src python -m orqc tests/orq/valid/exemplo_enunciado.orq --run --kit-root OrqLang_Kit` com o **runtime real** deve imprimir `180.0`.
 Registrar a saída real no log. Comparar o Python gerado com o do enunciado (equivalência, não texto idêntico).
 
 ## 8. Critérios de aceite
@@ -162,4 +162,4 @@ Registrar a saída real no log. Comparar o Python gerado com o do enunciado (equ
 - [ ] Exemplo da seção 7 do enunciado imprime `180.0` com o runtime real.
 - [ ] `python tests/run_kit_examples.py`: registre o que passou a PASS (esperado: exemplos com `SE`).
 - [ ] Regressão das specs 01–04 sem falhas.
-- [ ] `tasks/05-ext-b-condicional.md` criado.
+- [ ] `tasks/execucoes/05-ext-b-condicional.md` criado.

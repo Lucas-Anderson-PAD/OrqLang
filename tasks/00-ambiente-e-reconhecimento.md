@@ -1,7 +1,7 @@
 # SPEC 00 – Ambiente e reconhecimento do kit
 
 **Pré-requisitos:** nenhum. **Próxima spec:** 01 (Lexer).
-**Registro obrigatório:** `tasks/00-ambiente-e-reconhecimento.md` (modelo em `copilot-instructions.md`, seção 6).
+**Registro obrigatório:** `tasks/execucoes/00-ambiente-e-reconhecimento.md` (modelo em `tasks/copilot-instructions.md`, seção 6).
 
 ## 1. Objetivo
 
@@ -64,19 +64,19 @@ A saída esperada é `180.0`. Se o resultado for diferente, descubra por quê (v
 dependência faltando) e registre.
 
 ### 4.5 Ambiente Python
-1. Registre `python --version`. (Use a versão do Codespace; o projeto deve rodar em 3.8+.)
+1. Registre `python --version`. (Use a versão do ambiente; o projeto deve rodar em 3.8+.)
 2. Crie `requirements.txt` com `ply==3.11` e instale (`pip install -r requirements.txt`).
    Confirme: `python -c "import ply; print(ply.__version__)"`.
 3. Crie `.gitignore` incluindo: `__pycache__/`, `*.pyc`, `out/`, `parser.out`, `parsetab.py`,
    `parser_tab.py`, `.venv/`.
 
 ### 4.6 Esqueleto do projeto (apenas arquivos vazios/mínimos)
-Crie, na raiz do kit, conforme a seção 5 de `copilot-instructions.md`:
-`orqc/__init__.py`, `orqc/errors.py`, `tests/__init__.py`, `docs/`, `tasks/`, `specs/` (coloque aqui as
-specs, se ainda não estiverem), `.github/copilot-instructions.md` (copie o conteúdo de
-`specs/copilot-instructions.md` se ainda não existir).
+O kit do professor deve ficar intacto em `OrqLang_Kit/`. Na raiz do repositório, crie conforme a
+seção 5 de `tasks/copilot-instructions.md`: `src/orqc/__init__.py`, `src/orqc/errors.py`,
+`tests/__init__.py`, `tasks/execucoes/` e `.github/copilot-instructions.md` (copie as instruções de
+`tasks/copilot-instructions.md` se ainda não existir). As especificações permanecem em `tasks/`.
 
-`orqc/errors.py` **deve** conter já agora (é o único código desta spec):
+`src/orqc/errors.py` **deve** conter já agora (é o único código desta spec):
 ```python
 class OrqError(Exception):
     """Erro base do compilador OrqLang."""
@@ -99,15 +99,15 @@ class OrqSyntaxError(OrqError):
 ## 5. Critérios de aceite
 
 - [ ] Árvore do repositório e **raiz do kit** registradas no log.
-- [ ] Funções de `runtime/servicos.py` listadas (nome + o que fazem + efeitos colaterais).
-- [ ] Tabela de inventário preenchida para **todos** os `.orq` de `exemplos/`, com mapeamento
+- [ ] Funções de `OrqLang_Kit/runtime/servicos.py` listadas (nome + o que fazem + efeitos colaterais).
+- [ ] Tabela de inventário preenchida para **todos** os `.orq` de `OrqLang_Kit/exemplos/`, com mapeamento
       exemplo ↔ `.esperado.txt`.
 - [ ] Armadilhas da seção 4.3 verificadas e resultado registrado (mesmo que “nenhuma encontrada”).
 - [ ] Script manual do enunciado rodou e imprimiu `180.0` (ou divergência explicada).
 - [ ] `pip install -r requirements.txt` funciona; `import ply` ok.
-- [ ] `python -c "import orqc.errors"` funciona a partir da raiz do kit.
-- [ ] **Nenhum** arquivo do professor foi alterado (`git status` mostra só arquivos novos nossos).
-- [ ] `tasks/00-ambiente-e-reconhecimento.md` criado.
+- [ ] `PYTHONPATH=src python -c "import orqc.errors"` funciona a partir da raiz do repositório.
+- [ ] Nenhum conteúdo do professor foi modificado; mudanças de localização devem preservar os arquivos originais.
+- [ ] `tasks/execucoes/00-ambiente-e-reconhecimento.md` criado.
 
 ## 6. Perguntas que o Copilot deve fazer ao usuário se ocorrerem
 

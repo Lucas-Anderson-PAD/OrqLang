@@ -2,7 +2,7 @@
 
 **Pré-requisitos:** SPEC 00, 01 e 02 concluídas.
 **Próxima spec:** 04 (Extensão A – expressões).
-**Registro obrigatório:** `tasks/03-gerador-e-cli.md`.
+**Registro obrigatório:** `tasks/execucoes/03-gerador-e-cli.md`.
 **Peso na avaliação:** geração de Python (25%) e execução dos testes (20%) começam a valer aqui.
 
 ## 1. Objetivo
@@ -63,29 +63,29 @@ identificador emitido (variáveis, variáveis de saída **e** nomes de serviço,
 - **Proibido** qualquer regra específica por nome de serviço.
 
 ### 2.2 Estrutura do gerador (para as próximas specs)
-Implemente `orqc/codegen.py` como um **gerador por visita** (um método por tipo de nó) com um emissor
+Implemente `src/orqc/codegen.py` como um **gerador por visita** (um método por tipo de nó) com um emissor
 de linhas que gerencia **indentação de 4 espaços** (`emit(line)`, `with self.indent():`). As specs 05 e 06
 só vão adicionar métodos `visit_Se` e `visit_Repita` e a precedência de expressões (spec 04). Deixe
 `gen_expr(node)` como ponto único de geração de expressões.
 
 ```python
-# orqc/codegen.py
+# src/orqc/codegen.py
 def generate(programa: Programa, source_name: str = "<entrada>") -> str: ...
 ```
 O cabeçalho do arquivo gerado deve ter **um comentário** `# Gerado por orqc a partir de <source_name>` seguido
 do import. **Sem data/hora** (saída determinística).
 
-## 3. CLI (`orqc/cli.py` + `orqc/__main__.py`)
+## 3. CLI (`src/orqc/cli.py` + `src/orqc/__main__.py`)
 
 ```
-python -m orqc ENTRADA.orq [-o SAIDA.py] [--tokens | --ast] [--run] [--kit-root DIR]
+PYTHONPATH=src python -m orqc ENTRADA.orq [-o SAIDA.py] [--tokens | --ast] [--run] [--kit-root DIR]
 ```
 
 | Opção | Comportamento |
 |---|---|
 | `ENTRADA.orq` | obrigatório. Ler com `encoding="utf-8-sig"`. |
 | `-o/--output` | caminho do `.py`. **Padrão:** `out/<nome-da-entrada>.py` (criar `out/` se preciso). |
-| `--tokens` | imprime os tokens (formato do `python -m orqc.lexer`) e **sai** sem gerar arquivo. |
+| `--tokens` | imprime os tokens (formato do `PYTHONPATH=src python -m orqc.lexer`) e **sai** sem gerar arquivo. |
 | `--ast` | imprime a AST (`dump_ast`) e sai sem gerar arquivo. (`--tokens` e `--ast` são mutuamente exclusivos.) |
 | `--run` | após gerar, **executa** o `.py` num subprocesso com `PYTHONPATH=<kit-root>` e repassa stdout/stderr; o código de saída do CLI é o do subprocesso. |
 | `--kit-root` | padrão: diretório atual. (É o diretório que contém `runtime/`.) |
@@ -99,9 +99,9 @@ Comportamento de erro:
 
 ## 4. Runner dos exemplos do professor (`tests/run_kit_examples.py`)
 
-Script executável (`python tests/run_kit_examples.py`) que, **para cada** `exemplos/*.orq`:
+Script executável (`python tests/run_kit_examples.py`) que, **para cada** `OrqLang_Kit/exemplos/*.orq`:
 1. transpila para `out/kit/<nome>.py`;
-2. executa com `PYTHONPATH=<raiz-do-kit>` (timeout de 30 s por programa);
+2. executa com `PYTHONPATH=OrqLang_Kit` (timeout de 30 s por programa);
 3. compara o stdout com o `.esperado.txt` correspondente em `testes/` (mapeamento descoberto na SPEC 00);
    comparação: remover `\r`, `rstrip()` em cada linha e ignorar linhas em branco **finais**;
 4. imprime uma tabela `PASS | FAIL | UNSUPPORTED | ERRO`, onde **UNSUPPORTED** = o transpilador rejeitou o
@@ -112,9 +112,9 @@ Para exemplos **inválidos de propósito** (se houver no kit): o esperado é a r
 
 ## 5. Arquivos
 
-- criar `orqc/codegen.py`, `orqc/cli.py`, `orqc/__main__.py`
+- criar `src/orqc/codegen.py`, `src/orqc/cli.py`, `src/orqc/__main__.py`
 - criar `tests/test_codegen.py`, `tests/test_cli.py`, `tests/run_kit_examples.py`
-- criar `tasks/03-gerador-e-cli.md`
+- criar `tasks/execucoes/03-gerador-e-cli.md`
 
 ## 6. Casos de teste
 
@@ -168,17 +168,17 @@ num diretório temporário com 2–3 funções (`dobro(x)`, `log(msg)`) e execut
 
 ## 7. Critérios de aceite (MVP 0)
 
-- [ ] `python -m unittest discover -s tests -v` passa (cole a saída).
-- [ ] `python -m orqc <programa simples>.orq --run --kit-root .` produz a saída esperada usando o
+- [ ] `PYTHONPATH=src python -m unittest discover -s tests -v` passa (cole a saída).
+- [ ] `PYTHONPATH=src python -m orqc <programa simples>.orq --run --kit-root OrqLang_Kit` produz a saída esperada usando o
       **runtime real** do professor (use um exemplo que só tenha VAR/SERVICO/IMPRIMIR, ou crie o seu em `tests/orq/valid/`).
 - [ ] `python tests/run_kit_examples.py` roda e imprime a tabela; **todo exemplo que usa só a gramática
       inicial é PASS**; os demais aparecem como UNSUPPORTED (liste quais e por quê no log).
 - [ ] Todo Python gerado em testes passa em `ast.parse`.
 - [ ] Nenhum arquivo é escrito quando há erro léxico/sintático.
 - [ ] Gerador não contém nenhuma condição sobre nome de serviço (faça `grep` e registre).
-- [ ] `tasks/03-gerador-e-cli.md` criado.
+- [ ] `tasks/execucoes/03-gerador-e-cli.md` criado.
 
 ## 8. Dúvidas para perguntar ao usuário (se ocorrerem)
 
-- A saída esperada (`testes/*.esperado.txt`) mostra booleanos/floats em formato diferente do `print` padrão?
+- A saída esperada (`OrqLang_Kit/testes/*.esperado.txt`) mostra booleanos/floats em formato diferente do `print` padrão?
 - O runtime real imprime algo por conta própria (logs) que precise entrar na comparação?

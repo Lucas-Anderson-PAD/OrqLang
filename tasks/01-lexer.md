@@ -1,13 +1,13 @@
 # SPEC 01 – Analisador léxico (lexer)
 
-**Pré-requisitos:** SPEC 00 concluída (`orqc/errors.py` existe, PLY instalado).
+**Pré-requisitos:** SPEC 00 concluída (`src/orqc/errors.py` existe, PLY instalado).
 **Próxima spec:** 02 (AST + parser base).
-**Registro obrigatório:** `tasks/01-lexer.md`.
+**Registro obrigatório:** `tasks/execucoes/01-lexer.md`.
 **Peso na avaliação:** 15% (tokens, comentários, erros léxicos).
 
 ## 1. Objetivo
 
-Implementar `orqc/lexer.py` com **PLY (`ply.lex`)** reconhecendo **todos os tokens da linguagem até a
+Implementar `src/orqc/lexer.py` com **PLY (`ply.lex`)** reconhecendo **todos os tokens da linguagem até a
 extensão D** (já inclui operadores, comparações, parênteses, `SE/ENTAO/SENAO`, `REPITA/VEZES`), para
 não precisar mexer no lexer nas specs seguintes. Também reservar `PARALELO` (bônus), que será
 reconhecido como token mas **rejeitado pelo parser** por enquanto.
@@ -80,7 +80,7 @@ Formato final da mensagem (via `OrqError.format(arquivo)` ou equivalente):
 ## 3. API pública do módulo
 
 ```python
-# orqc/lexer.py
+# src/orqc/lexer.py
 tokens = (...)                       # tupla exigida pelo PLY
 reserved = {"INICIO": "INICIO", ...}  # dict palavra -> tipo
 
@@ -91,15 +91,15 @@ def tokenize(source: str) -> list:   # lista de objetos simples: type, value, li
 
 - Nada de estado global compartilhado entre chamadas: dois `tokenize()` seguidos devem dar linhas
   corretas (cada um começa na linha 1).
-- Execução de depuração: `python -m orqc.lexer arquivo.orq` imprime **um token por linha**:
+- Execução de depuração: `PYTHONPATH=src python -m orqc.lexer arquivo.orq` imprime **um token por linha**:
   `LINHA:COL  TIPO  valor` (ex.: `3:5  ID  'preco'`). Em erro léxico: mensagem no formato da 2.6 em
   `stderr` e código de saída `1`. (O CLI final com `--tokens` será feito na SPEC 03, reaproveitando `tokenize`.)
 
 ## 4. Arquivos
 
-- criar `orqc/lexer.py`
+- criar `src/orqc/lexer.py`
 - criar `tests/test_lexer.py` (unittest)
-- criar `tasks/01-lexer.md`
+- criar `tasks/execucoes/01-lexer.md`
 
 ## 5. Casos de teste obrigatórios (`tests/test_lexer.py`)
 
@@ -148,15 +148,15 @@ def tokenize(source: str) -> list:   # lista de objetos simples: type, value, li
 
 ## 6. Critérios de aceite
 
-- [ ] `python -m unittest tests.test_lexer -v` com **todos** os casos acima passando (cole a saída no log).
-- [ ] Todos os `.orq` válidos de `exemplos/` **tokenizam sem erro** (inclusive o de `PARALELO`):
-      rode `python -m orqc.lexer exemplos/<x>.orq` em cada um e registre o resultado.
-- [ ] Os `.orq` inválidos com **caractere ilegal** dos exemplos/ou testes do kit falham com erro léxico
+- [ ] `PYTHONPATH=src python -m unittest tests.test_lexer -v` com **todos** os casos acima passando (cole a saída em `tasks/execucoes/01-lexer.md`).
+- [ ] Todos os `.orq` válidos de `OrqLang_Kit/exemplos/` **tokenizam sem erro** (inclusive o de `PARALELO`):
+      rode `PYTHONPATH=src python -m orqc.lexer OrqLang_Kit/exemplos/<x>.orq` em cada um e registre o resultado.
+- [ ] Os `.orq` inválidos com **caractere ilegal** dos exemplos ou testes do kit falham com erro léxico
       e linha correta (registre quais).
 - [ ] Nenhum token é gerado para comentários; `#` dentro de string não vira comentário.
 - [ ] Nenhum warning do PLY no `stderr` ao construir o lexer.
 - [ ] Mensagens seguem o padrão da seção 2.6.
-- [ ] `tasks/01-lexer.md` criado.
+- [ ] `tasks/execucoes/01-lexer.md` criado.
 
 ## 7. Armadilhas conhecidas
 

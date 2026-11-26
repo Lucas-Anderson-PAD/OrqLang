@@ -22,16 +22,17 @@ arquivo.orq --> [lexer + parser + gerador] --> arquivo.py  (executa com runtime.
 
 ## 2. Fonte da verdade e hierarquia
 
-1. **O enunciado** (`INF1022_Trabalho_Final_OrqLang_2026_2.pdf`) manda em tudo.
-2. Depois, os arquivos do kit do professor (`exemplos/`, `testes/*.esperado.txt`, docs do kit).
-3. Depois, as especificações numeradas (`specs/NN-*.md`).
+1. **O enunciado** (`enunciado/INF1022_Trabalho_Final_OrqLang_2026_2.pdf`) manda em tudo.
+2. Depois, os arquivos somente-leitura do kit do professor (`OrqLang_Kit/exemplos/`,
+   `OrqLang_Kit/testes/*.esperado.txt`, docs do kit).
+3. Depois, as especificações numeradas (`tasks/NN-*.md`).
 4. Se uma spec contradisser o enunciado ou o kit: **siga o enunciado/kit, registre a divergência
-   em `tasks/` e avise o usuário no chat**. Nunca “resolva em silêncio”.
+   em `tasks/execucoes/` e avise o usuário no chat**. Nunca “resolva em silêncio”.
 
 ## 3. Regras invioláveis
 
-- **Não modifique** nada que pertença ao professor: `runtime/`, `exemplos/`, `testes/`, documentação
-  do kit e o PDF do enunciado. Eles são somente leitura para nós.
+- **Não modifique** nada que pertença ao professor: arquivos dentro de `OrqLang_Kit/` e o PDF do
+  enunciado. O kit é somente leitura para nós.
 - **Não substitua o analisador por regex sobre o programa inteiro.** Use **PLY** (`ply==3.11`):
   `ply.lex` para o lexer e `ply.yacc` (LALR(1)) para o parser. Regex só para definir tokens.
 - O **gerador não pode ter regras específicas para nomes de serviços** (`buscar_usuario`, etc.).
@@ -47,7 +48,9 @@ arquivo.orq --> [lexer + parser + gerador] --> arquivo.py  (executa com runtime.
 ## 4. Convenções de código
 
 - Python 3.8+ (use a versão do Codespace; evite sintaxe mais nova que 3.8 sem necessidade).
-- Pacote do compilador: `orqc/` na **raiz do kit** (a pasta que contém `runtime/`).
+- Pacote do compilador: `src/orqc/`, fora do kit. O material do professor fica isolado em
+  `OrqLang_Kit/`; ao executar Python gerado, inclua essa pasta em `PYTHONPATH` para resolver
+  `runtime.servicos`.
 - Identificadores de código (classes, funções, variáveis) em **inglês**; **comentários, docstrings,
   mensagens de erro e documentação em português**.
 - Type hints e `dataclasses` para os nós da AST. Funções pequenas e com docstring curta.
@@ -61,40 +64,45 @@ arquivo.orq --> [lexer + parser + gerador] --> arquivo.py  (executa com runtime.
 ## 5. Estrutura de pastas alvo
 
 ```
-<raiz-do-kit>/
-├── runtime/                 # PROFESSOR – não mexer
-├── exemplos/                # PROFESSOR – não mexer
-├── testes/                  # PROFESSOR – não mexer (*.esperado.txt)
-├── orqc/                    # NOSSO compilador
-│   ├── __init__.py
-│   ├── __main__.py          # python -m orqc ...
-│   ├── errors.py            # OrqError, OrqLexError, OrqSyntaxError
-│   ├── lexer.py
-│   ├── ast_nodes.py
-│   ├── parser.py
-│   ├── codegen.py
-│   └── cli.py
-├── tests/                   # NOSSOS testes (unittest)
+<raiz-do-repositório>/
+├── OrqLang_Kit/             # Kit original do professor – não mexer
+│   ├── runtime/
+│   ├── exemplos/
+│   ├── testes/               # Inclui *.esperado.txt e testes do runtime
+│   ├── docs/
+│   └── README.md
+├── src/
+│   └── orqc/                 # Nosso compilador
+│       ├── __init__.py
+│       ├── __main__.py      # python -m orqc ...
+│       ├── errors.py        # OrqError, OrqLexError, OrqSyntaxError
+│       ├── lexer.py
+│       ├── ast_nodes.py
+│       ├── parser.py
+│       ├── codegen.py
+│       └── cli.py
+├── tests/                    # Nossos testes (unittest)
 │   ├── test_*.py
-│   ├── run_kit_examples.py  # roda exemplos/ do professor e compara com testes/
-│   └── orq/{valid,invalid}/ # nossos programas .orq + saídas esperadas
-├── docs/                    # gramática final, decisões, guia de extensão
-├── tasks/                   # LOG OBRIGATÓRIO de cada tarefa (ver seção 6)
-├── specs/                   # estas especificações
-├── out/                     # saída padrão do transpilador (ignorado no git)
-├── requirements.txt         # ply==3.11
+│   └── run_kit_examples.py  # executa exemplos de OrqLang_Kit/
+├── tasks/                    # Especificações fornecidas
+│   ├── NN-*.md
+│   └── execucoes/            # Registros das tarefas concluídas
+├── enunciado/                # PDF do projeto
+├── requirements.txt          # ply==3.11
 └── README.md
 ```
 
-Se o kit estiver numa subpasta (ex.: `orqlang-kit/`), a “raiz do kit” é essa subpasta e a estrutura
-acima vive dentro dela. A tarefa `00` descobre e registra isso.
+O código do compilador, os testes desenvolvidos e os registros de execução ficam fora de
+`OrqLang_Kit/`. Os programas Python gerados importam `runtime.servicos` do kit e devem ser
+executados com `PYTHONPATH=OrqLang_Kit` a partir da raiz do repositório.
 
-## 6. REGRA OBRIGATÓRIA: registro em `tasks/`
+## 6. REGRA OBRIGATÓRIA: registro em `tasks/execucoes/`
 
-**Ao terminar cada tarefa/spec, crie (ou atualize) um arquivo em `tasks/`** descrevendo
-tudo o que foi feito. Se a pasta `tasks/` não existir, **crie-a**.
+**Ao terminar cada tarefa/spec, crie (ou atualize) um arquivo em `tasks/execucoes/`** descrevendo
+tudo o que foi feito. Se as pastas `tasks/execucoes/` não existirem, **crie-as**.
 
-- Nome: `tasks/NN-slug.md`, com o mesmo número da spec (ex.: `tasks/01-lexer.md`).
+- Nome: `tasks/execucoes/NN-slug.md`, com o mesmo número da spec (ex.:
+  `tasks/execucoes/01-lexer.md`). As especificações originais permanecem como `tasks/NN-*.md`.
 - Se a tarefa for refeita/ajustada depois, **atualize o mesmo arquivo** (adicione uma seção
   “Revisão N”) em vez de criar outro.
 - Conteúdo mínimo (use este modelo):
@@ -102,7 +110,7 @@ tudo o que foi feito. Se a pasta `tasks/` não existir, **crie-a**.
 ```markdown
 # Tarefa NN – <título>
 
-- **Spec:** specs/NN-....md
+- **Spec:** tasks/NN-....md
 - **Data:** AAAA-MM-DD
 - **Status:** concluída | parcial | bloqueada
 
@@ -129,19 +137,20 @@ Tabela ou lista: caso → PASS/FAIL. Totais.
 ```
 
 - **Nunca escreva “testes passaram” sem ter rodado.** Cole a saída real dos comandos.
-- Ao final da resposta no chat, resuma em poucas linhas e aponte o arquivo de `tasks/` gerado.
+- Ao final da resposta no chat, resuma em poucas linhas e aponte o arquivo de `tasks/execucoes/` gerado.
 
 ## 7. Quando tiver dúvida
 
 Pare e pergunte ao usuário (em português, objetivamente, com a sua sugestão de resposta padrão)
 quando houver: ambiguidade no enunciado, conflito entre exemplos do kit e a gramática, saída
 esperada diferente do que o gerador produz, ou necessidade de alterar arquivos do professor.
-Registre a dúvida também em `tasks/` na seção “Divergências, dúvidas e pendências”.
+Registre a dúvida também em `tasks/execucoes/` na seção “Divergências, dúvidas e pendências”.
 
 ## 8. Fluxo de trabalho padrão para cada spec
 
 1. Leia a spec inteira e o enunciado; confirme pré-requisitos (specs anteriores concluídas).
 2. Escreva/ajuste os **testes primeiro** (ou junto), conforme a tabela de casos da spec.
-3. Implemente. Rode `python -m unittest discover -s tests -v`.
+3. Implemente em `src/`. Rode `PYTHONPATH=src python -m unittest discover -s tests -v`.
 4. Confira todos os **critérios de aceite** da spec, um por um.
-5. Escreva o registro em `tasks/` e informe o usuário.
+5. Se validar um programa Python gerado com o runtime do professor, use
+   `PYTHONPATH=OrqLang_Kit`. Escreva o registro em `tasks/execucoes/` e informe o usuário.

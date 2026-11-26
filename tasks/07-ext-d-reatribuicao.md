@@ -2,7 +2,7 @@
 
 **Pré-requisitos:** SPEC 00–06 concluídas.
 **Próxima spec:** 08 (integração, testes finais e documentação).
-**Registro obrigatório:** `tasks/07-ext-d-reatribuicao.md`.
+**Registro obrigatório:** `tasks/execucoes/07-ext-d-reatribuicao.md`.
 
 ## 1. Objetivo
 
@@ -41,7 +41,7 @@ atualização. O trabalho desta spec é:
 - criar `tests/test_reassignment.py`
 - criar programas em `tests/orq/valid/`: `reatribuicao_contador.orq`, `reatribuicao_acumulador.orq`,
   `reatribuicao_fibonacci.orq` (cada um com `.esperado.txt`) — contam para os “≥ 5 programas de teste” do entregável.
-- criar `tasks/07-ext-d-reatribuicao.md`
+- criar `tasks/execucoes/07-ext-d-reatribuicao.md`
 
 ## 5. Casos de teste (`tests/test_reassignment.py`)
 
@@ -79,4 +79,4 @@ atualização. O trabalho desta spec é:
 - [ ] 3 programas `.orq` novos em `tests/orq/valid/` com saídas esperadas.
 - [ ] Regressão (specs 01–06) sem falhas.
 - [ ] `python tests/run_kit_examples.py`: registrar estado (esperado: todos exceto `PARALELO` em PASS, se o kit os tiver).
-- [ ] `tasks/07-ext-d-reatribuicao.md` criado.
+- [ ] `tasks/execucoes/07-ext-d-reatribuicao.md` criado.
