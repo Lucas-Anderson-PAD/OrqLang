@@ -30,16 +30,75 @@ As especificações fornecidas foram preservadas em `tasks/`; os relatórios de 
 └── requirements.txt
 ```
 
-## Arquivos alterados
+## Arquivos movidos sem alteração de conteúdo
 
-- `OrqLang_Kit/` – kit consolidado no nível raiz.
-- `src/orqc/` – implementação separada do kit.
-- `tests/` – testes do compilador separados dos testes do professor.
-- `tasks/execucoes/` – relatórios das specs 00 e 01 movidos para fora do kit.
-- `tasks/00-*.md` a `tasks/07-*.md` – especificações alinhadas com a nova estrutura.
-- `tasks/copilot-instructions.md` e `.github/copilot-instructions.md` – convenções e comandos de teste atualizados.
-- `README.md`, `.gitignore`, `requirements.txt` – documentação e configuração na raiz do projeto.
-- `src/orqc/lexer.py` – removida sintaxe de walrus para manter compatibilidade declarada com Python 3.8.
+Os 21 arquivos originais do kit foram movidos de
+`OrqLang_Kit/OrqLang_Kit/orqlang-kit/` para `OrqLang_Kit/`. Os hashes foram comparados com o commit
+original e todos permaneceram idênticos:
+
+- `README.md`
+- `docs/servicos.md`
+- `exemplos/01_basico.orq`
+- `exemplos/02_loja.orq`
+- `exemplos/03_monitoramento.orq`
+- `exemplos/04_repeticao.orq`
+- `exemplos/05_dados.orq`
+- `exemplos/06_paralelo_bonus.orq`
+- `exemplos/07_sem_retorno.orq`
+- `runtime/__init__.py`
+- `runtime/orqlang_runtime.py`
+- `runtime/servicos.py`
+- `testes/01_basico.esperado.txt`
+- `testes/02_loja.esperado.txt`
+- `testes/03_monitoramento.esperado.txt`
+- `testes/04_repeticao.esperado.txt`
+- `testes/05_dados.esperado.txt`
+- `testes/06_paralelo_bonus.esperado.txt`
+- `testes/07_sem_retorno.esperado.txt`
+- `testes/invalidos.orq.txt`
+- `testes/test_servicos.py`
+
+Também foram movidos para fora do kit os arquivos de implementação, testes e registros que haviam
+sido criados nas execuções 00 e 01:
+
+- `.gitignore` e `requirements.txt` – da raiz aninhada do kit para a raiz do repositório.
+- `.github/copilot-instructions.md` – de
+  `OrqLang_Kit/OrqLang_Kit/orqlang-kit/.github/copilot-instructions.md` para
+  `.github/copilot-instructions.md`; conteúdo atualizado.
+- `orqc/__init__.py`, `orqc/errors.py`, `orqc/lexer.py` – de
+  `OrqLang_Kit/OrqLang_Kit/orqlang-kit/orqc/` para `src/orqc/`.
+- `tests/__init__.py`, `tests/test_lexer.py` – de
+  `OrqLang_Kit/OrqLang_Kit/orqlang-kit/tests/` para `tests/`.
+- `00-ambiente-e-reconhecimento.md`, `01-lexer.md` – de
+  `OrqLang_Kit/OrqLang_Kit/orqlang-kit/tasks/` para `tasks/execucoes/`.
+
+## Arquivos criados nesta reorganização
+
+- `tasks/execucoes/estrutura.md` – este relatório.
+
+## Arquivos modificados nesta reorganização
+
+- `README.md` – adicionados layout e comandos para instalar e testar o projeto.
+- `tasks/copilot-instructions.md` – instruções atualizadas para `src/`, `OrqLang_Kit/` e
+  `tasks/execucoes/`.
+- `.github/copilot-instructions.md` – cópia alinhada com as instruções atualizadas.
+- `tasks/00-ambiente-e-reconhecimento.md`
+- `tasks/01-lexer.md`
+- `tasks/02-ast-e-parser-base.md`
+- `tasks/03-gerador-e-cli.md`
+- `tasks/04-ext-a-expressoes.md`
+- `tasks/05-ext-b-condicional.md`
+- `tasks/06-ext-c-repeticao.md`
+- `tasks/07-ext-d-reatribuicao.md` – caminhos e comandos das specs atualizados para o layout atual.
+- `tasks/execucoes/00-ambiente-e-reconhecimento.md`
+- `tasks/execucoes/01-lexer.md` – caminhos finais e registros das revisões adicionados.
+- `src/orqc/lexer.py` – removida sintaxe de walrus para manter compatibilidade declarada com Python
+  3.8.
+
+## Arquivos temporários removidos
+
+- Cópias duplicadas das specs em `OrqLang_Kit/OrqLang_Kit/orqlang-kit/specs/`.
+- Diretórios aninhados `OrqLang_Kit/OrqLang_Kit/orqlang-kit/` e `OrqLang_Kit/OrqLang_Kit/`.
 
 ## Validação
 

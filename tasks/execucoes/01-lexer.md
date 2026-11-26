@@ -9,13 +9,24 @@ Implementado `src/orqc/lexer.py` com PLY para as palavras reservadas até a exte
 O lexer calcula linhas e colunas, levanta `OrqLexError` no primeiro caractere ilegal ou string não terminada e reinicia a contagem de linhas por instância.
 Foi adicionada uma interface de depuração `python -m orqc.lexer arquivo.orq` e uma suíte de dez testes unitários.
 
-## Arquivos criados/alterados
+## Arquivos criados nesta execução
 
 - `src/orqc/lexer.py` – lexer, API `build_lexer`, `find_column`, `tokenize` e CLI.
-- `src/orqc/errors.py` – exceções do compilador e formatação dos erros.
 - `tests/test_lexer.py` – dez testes cobrindo tokens, valores, posições e erros.
-- `tests/__init__.py` – torna `tests` importável pelo unittest.
-- `tasks/execucoes/01-lexer.md` – este registro.
+- `tasks/execucoes/01-lexer.md` – este relatório.
+
+## Arquivos preexistentes utilizados, sem modificação nesta execução
+
+- `src/orqc/errors.py` – criado na SPEC 00; fornece as exceções usadas pelo lexer.
+- `tests/__init__.py` – criado na SPEC 00; permite executar `tests.test_lexer`.
+
+Na organização inicial, os arquivos do lexer e seus testes foram criados dentro da cópia aninhada do
+kit e posteriormente movidos para `src/` e `tests/`. Essa mudança de localização, sem alteração do
+kit do professor, está discriminada em `tasks/execucoes/estrutura.md`.
+
+## Arquivos modificados nesta execução
+
+- Nenhum arquivo preexistente foi modificado pela implementação da SPEC 01.
 
 ## Decisões tomadas
 

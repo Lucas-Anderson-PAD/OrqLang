@@ -116,13 +116,31 @@ $ PYTHONPATH=. python out/manual_exemplo_completo.py
 - Import de `orqc.errors` e versão da dependência: **PASS**, PLY `3.11`.
 - Inventário dos sete exemplos e correspondência dos sete arquivos `.esperado.txt`: **conferidos**.
 
-## Arquivos criados/alterados
+## Arquivos criados nesta execução
 
-- `.gitignore`, `requirements.txt` – configuração e dependência PLY na raiz do repositório.
-- `.github/copilot-instructions.md` – instruções do projeto, alinhadas com a estrutura `src/`.
-- `src/orqc/__init__.py`, `src/orqc/errors.py` – esqueleto do pacote e exceções base.
-- `tests/__init__.py` – esqueleto dos testes do compilador.
-- `tasks/00-*.md` a `tasks/07-*.md` – especificações fornecidas; cópias duplicadas dentro do kit foram removidas.
+Os seguintes arquivos foram criados para a SPEC 00. Os caminhos abaixo são os atuais, após a
+reorganização posterior do repositório:
+
+- `.gitignore` – regras para caches, arquivos de tabela do PLY e ambiente virtual.
+- `requirements.txt` – fixa `ply==3.11`.
+- `.github/copilot-instructions.md` – cópia das instruções do projeto; seu conteúdo foi atualizado
+  depois para refletir o layout `src/`.
+- `src/orqc/__init__.py` – inicializa o pacote do compilador.
+- `src/orqc/errors.py` – exceções base, léxica e sintática, com formatação.
+- `tests/__init__.py` – torna os testes do compilador importáveis pelo `unittest`.
+- `tasks/execucoes/00-ambiente-e-reconhecimento.md` – este relatório.
+
+## Arquivos modificados nesta execução
+
+- Nenhum arquivo preexistente do kit do professor foi modificado.
+- Nenhum arquivo preexistente do projeto foi alterado durante a execução inicial da SPEC 00.
+
+## Arquivos temporários criados e removidos
+
+- `out/manual_exemplo_completo.py` – script manual de validação; executou e imprimiu `180.0`, depois
+  foi removido.
+- Cópias das specs em `OrqLang_Kit/.../specs/` – foram criadas durante a preparação inicial e removidas
+  na reorganização; as specs originais foram preservadas em `tasks/`.
 
 ## Divergências, dúvidas e pendências
 
@@ -139,6 +157,9 @@ $ PYTHONPATH=. python out/manual_exemplo_completo.py
 Após o pedido do usuário, o kit foi consolidado em `OrqLang_Kit/` e o compilador foi separado em
 `src/orqc/`. As especificações continuam em `tasks/`, e os relatórios ficam em `tasks/execucoes/`.
 O kit permanece sem alterações de conteúdo e é usado pelo código gerado via `PYTHONPATH=OrqLang_Kit`.
+Os arquivos de implementação e os relatórios das SPECs 00 e 01 foram movidos para fora do kit; essa
+movimentação, as mudanças de caminhos e a lista dos arquivos do kit relocalizados estão detalhadas
+em `tasks/execucoes/estrutura.md`.
 
 Validação executada na raiz do repositório:
 
