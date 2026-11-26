@@ -12,6 +12,7 @@ from .ast_nodes import (
     Imprimir,
     Num,
     Programa,
+    Repita,
     Se,
     ServicoCall,
     Str,
@@ -35,6 +36,7 @@ class CodeGenerator:
 
     def __init__(self, source_name: str):
         self.indentation = 0
+        self.loop_counter = 0
         safe_source_name = source_name.replace("\r", "\\r").replace("\n", "\\n")
         self.lines = [
             f"# Gerado por orqc a partir de {safe_source_name}",
@@ -87,6 +89,14 @@ class CodeGenerator:
             self.emit("else:")
             with self.indent():
                 for command in node.else_body:
+                    self.visit(command)
+
+    def visit_Repita(self, node: Repita) -> None:
+        loop_name = f"_orq_i{self.loop_counter}"
+        self.loop_counter += 1
+        self.emit(f"for {loop_name} in range({self.gen_expr(node.count)}):")
+        with self.indent():
+            for command in node.body:
                     self.visit(command)
 
     def gen_expr(self, node: Expression, min_prec: int = 1) -> str:

@@ -89,7 +89,16 @@ class Se:
     line: int
 
 
-Command = Union[VarAssign, ServicoCall, Imprimir, Se]
+@dataclass
+class Repita:
+    """Comando de repetição com quantidade fixa de iterações."""
+
+    count: Expression
+    body: List["Command"]
+    line: int
+
+
+Command = Union[VarAssign, ServicoCall, Imprimir, Se, Repita]
 
 
 @dataclass

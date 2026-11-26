@@ -16,6 +16,7 @@ from .ast_nodes import (
     Imprimir,
     Num,
     Programa,
+    Repita,
     Se,
     ServicoCall,
     Str,
@@ -72,6 +73,15 @@ def p_comando_se(p):
         cond=p[2],
         then_body=p[4],
         else_body=p[6] if len(p) == 8 else None,
+        line=p.lineno(1),
+    )
+
+
+def p_comando_repita(p):
+    "comando : REPITA expr VEZES comandos FIM"
+    p[0] = Repita(
+        count=p[2],
+        body=p[4],
         line=p.lineno(1),
     )
 

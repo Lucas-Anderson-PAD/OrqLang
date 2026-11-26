@@ -33,6 +33,10 @@ O comando gera por padrão `out/01_basico.py`. Para conferir o lexer ou a AST, u
 com as respectivas saídas esperadas; construções ainda não implementadas são reportadas como
 `UNSUPPORTED`.
 
+`REPITA` gera um laço Python `for` sobre `range`, avaliando a contagem uma vez antes do bloco.
+A contagem não é validada estaticamente: valores negativos resultam em zero iterações, enquanto
+valores não inteiros podem propagar `TypeError` em tempo de execução.
+
 Execute os testes fornecidos pelo professor separadamente, dentro do kit:
 
 ```bash
