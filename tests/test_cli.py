@@ -124,6 +124,34 @@ class TestCLI(unittest.TestCase):
         self.assertTrue(output.is_file())
         ast.parse(output.read_text(encoding="utf-8"))
 
+    def test_stdin_source_can_be_compiled_and_run(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "orqc",
+                "-",
+                "--run",
+                "--kit-root",
+                REPOSITORY_ROOT / "OrqLang_Kit",
+            ],
+            cwd=self.root,
+            check=False,
+            capture_output=True,
+            env={
+                **os.environ,
+                "PYTHONPATH": str(REPOSITORY_ROOT / "src"),
+            },
+            input="INICIO IMPRIMIR 3 FIM",
+            text=True,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "3\n")
+        output = self.root / "out" / "stdin.py"
+        self.assertTrue(output.is_file())
+        ast.parse(output.read_text(encoding="utf-8"))
+
     def test_bom_and_crlf_input_are_supported(self):
         self.source.write_bytes(b"\xef\xbb\xbfINICIO\r\nIMPRIMIR 1\r\nFIM\r\n")
 

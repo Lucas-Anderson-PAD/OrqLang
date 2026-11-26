@@ -80,3 +80,15 @@ atualização. O trabalho desta spec é:
 - [ ] Regressão (specs 01–06) sem falhas.
 - [ ] `python tests/run_kit_examples.py`: registrar estado (esperado: todos exceto `PARALELO` em PASS, se o kit os tiver).
 - [ ] `tasks/execucoes/07-ext-d-reatribuicao.md` criado.
+
+## 7. Complemento de usabilidade (fora do enunciado)
+
+Além dos requisitos desta SPEC, a CLI aceita `-` como arquivo de entrada para ler código OrqLang
+da entrada padrão. Isso permite digitar ou colar o programa no terminal e executá-lo com:
+
+```bash
+PYTHONPATH=src python -m orqc - --run --kit-root OrqLang_Kit
+```
+
+Finalize a entrada com `Ctrl+D` em terminais Unix. Esse recurso é uma conveniência adicional; não
+faz parte dos requisitos de reatribuição nem do enunciado original.

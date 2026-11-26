@@ -17,7 +17,10 @@ def _build_argument_parser() -> argparse.ArgumentParser:
         prog="orqc",
         description="Transpila programas OrqLang para Python.",
     )
-    parser.add_argument("input", help="arquivo de entrada .orq")
+    parser.add_argument(
+        "input",
+        help="arquivo de entrada .orq ou '-' para ler da entrada padrão",
+    )
     parser.add_argument("-o", "--output", help="caminho do arquivo Python gerado")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--tokens", action="store_true", help="exibe os tokens e encerra")
@@ -36,9 +39,10 @@ def main(argv=None) -> int:
     parser = _build_argument_parser()
     args = parser.parse_args(argv)
     input_path = Path(args.input)
+    reading_stdin = args.input == "-"
 
     try:
-        source = input_path.read_text(encoding="utf-8-sig")
+        source = sys.stdin.read() if reading_stdin else input_path.read_text(encoding="utf-8-sig")
         if args.tokens:
             for token in tokenize(source):
                 print(f"{token.line}:{token.column}  {token.type}  {token.value!r}")
@@ -47,11 +51,11 @@ def main(argv=None) -> int:
             print(dump_ast(parse(source)))
             return 0
 
-        code = generate(parse(source), source_name=args.input)
+        code = generate(parse(source), source_name="<stdin>" if reading_stdin else args.input)
         output_path = (
             Path(args.output)
             if args.output is not None
-            else Path("out") / f"{input_path.stem}.py"
+            else Path("out") / f"{'stdin' if reading_stdin else input_path.stem}.py"
         )
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(code, encoding="utf-8")

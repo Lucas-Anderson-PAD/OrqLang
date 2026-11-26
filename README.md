@@ -28,6 +28,13 @@ PYTHONPATH=src python -m orqc OrqLang_Kit/exemplos/01_basico.orq
 PYTHONPATH=src python -m orqc OrqLang_Kit/exemplos/01_basico.orq --run --kit-root OrqLang_Kit
 ```
 
+Para digitar ou colar um programa diretamente no terminal, use `-` como entrada e finalize
+com `Ctrl+D`:
+
+```bash
+PYTHONPATH=src python -m orqc - --run --kit-root OrqLang_Kit
+```
+
 O comando gera por padrão `out/01_basico.py`. Para conferir o lexer ou a AST, use `--tokens` ou
 `--ast`. O runner `python tests/run_kit_examples.py` transpila e compara todos os exemplos do kit
 com as respectivas saídas esperadas; construções ainda não implementadas são reportadas como

@@ -29,6 +29,21 @@ Corrigida também a indentação no código-fonte do visitor de `REPITA`, sem al
 - `src/orqc/codegen.py` – corrige a indentação do corpo do método `visit_Repita`; o código gerado
   mantém o mesmo comportamento.
 
+## Complemento de usabilidade (fora do enunciado)
+
+Após a execução da SPEC 07, foi adicionada à CLI a leitura do código pela entrada padrão usando
+`-` no lugar do caminho do arquivo. Com `--run`, o programa digitado/colado no terminal é
+transpilado e executado; finalize a entrada com `Ctrl+D` em terminais Unix. O Python gerado por
+padrão é salvo em `out/stdin.py`. Esse recurso não é requisito do enunciado e não altera a
+semântica de reatribuição.
+
+Arquivos modificados para esse complemento:
+
+- `src/orqc/cli.py` – lê `sys.stdin` quando a entrada é `-`.
+- `tests/test_cli.py` – valida compilação e execução de um programa recebido pela entrada padrão.
+- `README.md` – documenta o comando de uso.
+- `tasks/07-ext-d-reatribuicao.md` – registra que a opção é adicional, não obrigatória.
+
 ## Decisões tomadas
 
 - Não foi necessária mudança de gramática, AST ou semântica do gerador: `VAR x = expr` já produz
@@ -59,7 +74,7 @@ Comandos executados na raiz do repositório, exceto os testes do kit, executados
 ```text
 $ PYTHONPATH=src python -m unittest discover -s tests -q
 ----------------------------------------------------------------------
-Ran 81 tests in 2.267s
+Ran 82 tests in 1.852s
 
 OK
 
@@ -91,7 +106,7 @@ OK
 - Casos inválidos: `VAR = 3`, `VAR 3 = 3`, `VAR x =`, `VAR VAR = 1`, `VAR SE = 1` e `VAR x == 3`
   rejeitados como erros sintáticos; `VAR x := 3` rejeitado como erro léxico — **PASS**.
 - Auditoria: **sem** tabela de símbolos, verificação de declaração ou diagnóstico semântico.
-- Suíte do compilador: **81/81 PASS**.
+- Suíte do compilador: **82/82 PASS**, incluindo teste de leitura e execução via entrada padrão.
 - Testes fornecidos pelo professor: **4/4 PASS**.
 - Runner dos exemplos: **6 PASS**, **1 UNSUPPORTED**, **0 FAIL**, **0 ERRO**. Apenas
   `06_paralelo_bonus.orq` continua sem suporte, pois depende do bônus `PARALELO`.
