@@ -16,6 +16,7 @@ from .ast_nodes import (
     Imprimir,
     Num,
     Programa,
+    Se,
     ServicoCall,
     Str,
     UnaryOp,
@@ -62,6 +63,17 @@ def p_comando_servico(p):
 def p_comando_imprimir(p):
     "comando : IMPRIMIR expr"
     p[0] = Imprimir(expr=p[2], line=p.lineno(1))
+
+
+def p_comando_se(p):
+    """comando : SE expr ENTAO comandos FIM
+    | SE expr ENTAO comandos SENAO comandos FIM"""
+    p[0] = Se(
+        cond=p[2],
+        then_body=p[4],
+        else_body=p[6] if len(p) == 8 else None,
+        line=p.lineno(1),
+    )
 
 
 def p_argumentos_opt(p):

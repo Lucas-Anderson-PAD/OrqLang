@@ -12,6 +12,7 @@ from .ast_nodes import (
     Imprimir,
     Num,
     Programa,
+    Se,
     ServicoCall,
     Str,
     UnaryOp,
@@ -76,6 +77,17 @@ class CodeGenerator:
 
     def visit_Imprimir(self, node: Imprimir) -> None:
         self.emit(f"print({self.gen_expr(node.expr)})")
+
+    def visit_Se(self, node: Se) -> None:
+        self.emit(f"if {self.gen_expr(node.cond)}:")
+        with self.indent():
+            for command in node.then_body:
+                self.visit(command)
+        if node.else_body is not None:
+            self.emit("else:")
+            with self.indent():
+                for command in node.else_body:
+                    self.visit(command)
 
     def gen_expr(self, node: Expression, min_prec: int = 1) -> str:
         """Gera uma expressão preservando a precedência e a estrutura da AST."""

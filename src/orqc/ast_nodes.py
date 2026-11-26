@@ -79,7 +79,17 @@ class Imprimir:
     line: int
 
 
-Command = Union[VarAssign, ServicoCall, Imprimir]
+@dataclass
+class Se:
+    """Comando condicional com ramo alternativo opcional."""
+
+    cond: Expression
+    then_body: List["Command"]
+    else_body: Optional[List["Command"]]
+    line: int
+
+
+Command = Union[VarAssign, ServicoCall, Imprimir, Se]
 
 
 @dataclass
