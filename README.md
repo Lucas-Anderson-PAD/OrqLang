@@ -12,6 +12,8 @@ Disciplina: Analisadores Léxicos e Sintáticos | Semestre: 2026.2
 O kit é usado como entrada para testar o compilador. Programas Python gerados importam os serviços
 fornecidos pelo kit, sem copiar ou modificar seus arquivos.
 
+Para comandos de uso frequente e exemplos passo a passo, consulte o [guia rápido](./ATALHOS.md).
+
 ## Configuração e testes
 
 Na raiz do repositório, instale a dependência e execute os testes do lexer:
