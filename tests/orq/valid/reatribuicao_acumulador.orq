@@ -1,0 +1,7 @@
+INICIO
+VAR soma = 0
+REPITA 5 VEZES
+    VAR soma = soma + 2
+FIM
+IMPRIMIR soma
+FIM

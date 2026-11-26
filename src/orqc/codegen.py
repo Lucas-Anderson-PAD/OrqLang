@@ -97,7 +97,7 @@ class CodeGenerator:
         self.emit(f"for {loop_name} in range({self.gen_expr(node.count)}):")
         with self.indent():
             for command in node.body:
-                    self.visit(command)
+                self.visit(command)
 
     def gen_expr(self, node: Expression, min_prec: int = 1) -> str:
         """Gera uma expressão preservando a precedência e a estrutura da AST."""
