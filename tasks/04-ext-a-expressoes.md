@@ -2,7 +2,7 @@
 
 **Pré-requisitos:** SPEC 00–03 concluídas (MVP 0 funcionando).
 **Próxima spec:** 05 (Extensão B – condicional).
-**Registro obrigatório:** `tasks/04-ext-a-expressoes.md`.
+**Registro obrigatório:** `tasks/execucoes/04-ext-a-expressoes.md`.
 
 ## 1. Objetivo
 
@@ -73,7 +73,7 @@ Pontos de atenção (devem continuar **0 conflitos** no teste de conflitos da SP
 
 ## 4. AST
 
-Acrescentar em `orqc/ast_nodes.py`:
+Acrescentar em `src/orqc/ast_nodes.py`:
 ```python
 @dataclass
 class BinOp:    op: str; left: object; right: object    # op ∈ {"+","-","*","/","==","!=","<","<=",">",">="}
@@ -108,9 +108,9 @@ Separe operadores por **um espaço** (`a + b`), exceto o unário (`-x`).
 
 ## 6. Arquivos
 
-- alterar `orqc/parser.py`, `orqc/ast_nodes.py`, `orqc/codegen.py`
+- alterar `src/orqc/parser.py`, `src/orqc/ast_nodes.py`, `src/orqc/codegen.py`
 - criar `tests/test_expressions.py`
-- criar `tasks/04-ext-a-expressoes.md`
+- criar `tasks/execucoes/04-ext-a-expressoes.md`
 - (lexer **não** deve precisar de alteração; se precisar, registre o motivo)
 
 ## 7. Casos de teste (`tests/test_expressions.py`)
@@ -196,7 +196,7 @@ Todos os testes das specs 01–03 continuam passando. O runner dos exemplos do k
 - [ ] **0 conflitos** no teste de conflitos do parser.
 - [ ] Sem `precedence = ...` no parser (precedência por níveis de não-terminais).
 - [ ] Nenhum teste anterior quebrou; exemplos do kit que dependiam só de expressões agora PASS.
-- [ ] `tasks/04-ext-a-expressoes.md` criado, incluindo a **tabela de precedência final** e a gramática final de `expr`.
+- [ ] `tasks/execucoes/04-ext-a-expressoes.md` criado, incluindo a **tabela de precedência final** e a gramática final de `expr`.
 
 ## 9. Dúvidas para perguntar ao usuário (se ocorrerem)
 

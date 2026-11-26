@@ -2,7 +2,7 @@
 
 **Pré-requisitos:** SPEC 00–05 concluídas.
 **Próxima spec:** 07 (Extensão D – reatribuição).
-**Registro obrigatório:** `tasks/06-ext-c-repeticao.md`.
+**Registro obrigatório:** `tasks/execucoes/06-ext-c-repeticao.md`.
 
 ## 1. Objetivo
 
@@ -52,16 +52,16 @@ Regras:
    - **não** sobrescreve nenhuma variável do usuário (nem `_` ou `i`).
 3. Valores inválidos de contagem (negativo, decimal, string, booleano) **não** são validados pelo
    compilador; o comportamento é o do Python (`range(-1)` → 0 iterações; `range(2.5)` → `TypeError` em
-   tempo de execução, propagado). **Documentar** isto como limitação em `tasks/` e na doc (SPEC 08).
+   tempo de execução, propagado). **Documentar** isto como limitação em `tasks/execucoes/` e na doc (SPEC 08).
    > Pergunta aberta ao usuário: se `REPITA 6 / 2 VEZES` deve funcionar (`6/2 == 3.0` é float → `TypeError`).
    > Padrão desta spec: **não** tratar. Se o usuário quiser, a alternativa é gerar um helper
    > `_orq_count(n)` que aceite floats integrais e rejeite o resto com mensagem clara.
 
 ## 6. Arquivos
 
-- alterar `orqc/parser.py`, `orqc/ast_nodes.py`, `orqc/codegen.py`
+- alterar `src/orqc/parser.py`, `src/orqc/ast_nodes.py`, `src/orqc/codegen.py`
 - criar `tests/test_repeat.py`
-- criar `tasks/06-ext-c-repeticao.md`
+- criar `tasks/execucoes/06-ext-c-repeticao.md`
 
 ## 7. Casos de teste (`tests/test_repeat.py`)
 
@@ -127,4 +127,4 @@ incrementa um contador global e retorna 2): `REPITA contar() VEZES IMPRIMIR "x" 
 - [ ] Gerador usa `for … in range(<expr>)`, sem `while`.
 - [ ] `python tests/run_kit_examples.py`: registre o que passou a PASS.
 - [ ] Regressão das specs 01–05 sem falhas.
-- [ ] `tasks/06-ext-c-repeticao.md` criado, com a limitação sobre contagem não inteira/negativa documentada.
+- [ ] `tasks/execucoes/06-ext-c-repeticao.md` criado, com a limitação sobre contagem não inteira/negativa documentada.

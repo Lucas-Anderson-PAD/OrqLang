@@ -2,7 +2,7 @@
 
 **Pré-requisitos:** SPEC 00 e 01 concluídas.
 **Próxima spec:** 03 (gerador + CLI).
-**Registro obrigatório:** `tasks/02-ast-e-parser-base.md`.
+**Registro obrigatório:** `tasks/execucoes/02-ast-e-parser-base.md`.
 **Peso na avaliação:** compõe os 30% de análise sintática.
 
 ## 1. Objetivo
@@ -58,7 +58,7 @@ Notas de projeto:
   ambiguidade. (“Espaços e quebras de linha não delimitam comandos; a gramática deve resolver a estrutura.”)
 - Depois do `FIM` final **não pode haver mais tokens** (exceto comentários/espaços, que o lexer descarta).
 
-## 3. AST (`orqc/ast_nodes.py`)
+## 3. AST (`src/orqc/ast_nodes.py`)
 
 Use `@dataclass`. Todo nó de comando guarda `line: int` (linha do token inicial) para mensagens/depuração.
 
@@ -90,7 +90,7 @@ Nomes **iguais** nos dois lados: `VAR x = 1` e a futura reatribuição geram o *
 ## 4. API pública e comportamento
 
 ```python
-# orqc/parser.py
+# src/orqc/parser.py
 def build_parser(): ...            # constrói o parser PLY (sem escrever arquivos de tabela)
 def parse(source: str) -> Programa # levanta OrqLexError / OrqSyntaxError
 def dump_ast(node, indent=0) -> str  # texto legível da árvore (para depuração)
@@ -101,7 +101,7 @@ def dump_ast(node, indent=0) -> str  # texto legível da árvore (para depuraç�
   esperados enquanto `PARALELO`, `SE`… ainda não têm regra). Não deve gerar `parser.out`/`parsetab.py` no repo.
 - Reutilize o parser construído (cache em variável do módulo) mas passe **um lexer novo por chamada**:
   `parser.parse(source, lexer=build_lexer())`.
-- Depuração: `python -m orqc.parser arquivo.orq` imprime `dump_ast(parse(...))`; erros no formato padrão e saída `1`.
+- Depuração: `PYTHONPATH=src python -m orqc.parser arquivo.orq` imprime `dump_ast(parse(...))`; erros no formato padrão e saída `1`.
 
 ### 4.1 Erros sintáticos (`p_error`)
 - `p_error(tok)` **levanta** `OrqSyntaxError` — não faz recuperação.
@@ -120,9 +120,9 @@ log contiver “conflict”**. (Não use `parser.out` fixo no repo.)
 
 ## 5. Arquivos
 
-- criar `orqc/ast_nodes.py`, `orqc/parser.py`
+- criar `src/orqc/ast_nodes.py`, `src/orqc/parser.py`
 - criar `tests/test_parser.py`
-- criar `tasks/02-ast-e-parser-base.md`
+- criar `tasks/execucoes/02-ast-e-parser-base.md`
 
 ## 6. Casos de teste (`tests/test_parser.py`)
 
@@ -177,15 +177,15 @@ log contiver “conflict”**. (Não use `parser.out` fixo no repo.)
 
 ## 7. Critérios de aceite
 
-- [ ] `python -m unittest tests.test_parser -v` passa (cole a saída no log).
+- [ ] `PYTHONPATH=src python -m unittest tests.test_parser -v` passa (cole a saída em `tasks/execucoes/02-ast-e-parser-base.md`).
 - [ ] Teste de conflitos: **0** shift/reduce e **0** reduce/reduce.
 - [ ] Todos os exemplos do kit que usam **só** a gramática inicial (inventário da SPEC 00) fazem parse
       sem erro; os que usam extensões ainda não implementadas falham com `OrqSyntaxError` — **liste quais**
       (isso é esperado e vira checklist para as próximas specs).
 - [ ] Nenhum arquivo `parser.out`/`parsetab.py` fica no repositório; nenhum warning no `stderr` em uso normal.
 - [ ] Mensagens de erro trazem **linha** e **token**.
-- [ ] `python -m orqc.parser exemplos/<x>.orq` imprime a árvore.
-- [ ] `tasks/02-ast-e-parser-base.md` criado.
+- [ ] `PYTHONPATH=src python -m orqc.parser OrqLang_Kit/exemplos/<x>.orq` imprime a árvore.
+- [ ] `tasks/execucoes/02-ast-e-parser-base.md` criado.
 
 ## 8. Armadilhas conhecidas
 

@@ -1,0 +1,7 @@
+INICIO
+VAR contador = 0
+REPITA 3 VEZES
+    VAR contador = contador + 1
+FIM
+IMPRIMIR contador
+FIM

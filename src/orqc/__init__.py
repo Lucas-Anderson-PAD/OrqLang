@@ -1,0 +1,1 @@
+"""Compilador da linguagem OrqLang."""

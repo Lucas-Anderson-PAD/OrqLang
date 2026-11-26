@@ -1,0 +1,10 @@
+INICIO
+VAR a = 0
+VAR b = 1
+REPITA 7 VEZES
+    VAR t = a + b
+    VAR a = b
+    VAR b = t
+FIM
+IMPRIMIR a
+FIM
