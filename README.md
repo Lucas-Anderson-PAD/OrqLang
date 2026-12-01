@@ -6,8 +6,8 @@ Disciplina: Analisadores Léxicos e Sintáticos | Semestre: 2026.2
 - `OrqLang_Kit/` contém somente o kit original do professor (runtime, exemplos, testes e documentação).
 - `src/orqc/` contém a implementação do compilador.
 - `tests/` contém os testes do compilador.
-- `tasks/` contém as especificações; os relatórios das tarefas ficam em `tasks/execucoes/`.
 - `enunciado/` contém o PDF oficial do projeto.
+- `RELATORIO_ORQLANG.pdf` contém o relatório final.
 
 O kit é usado como entrada para testar o compilador. Programas Python gerados importam os serviços
 fornecidos pelo kit, sem copiar ou modificar seus arquivos.

@@ -1,0 +1,3 @@
+Código de saída: 1
+stderr:
+tests/orq/invalid/programa_invalido.orq: Erro sintático (linha 3, coluna 5): token inesperado IMPRIMIR ('IMPRIMIR')

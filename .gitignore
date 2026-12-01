@@ -5,3 +5,6 @@ parser.out
 parsetab.py
 parser_tab.py
 .venv/
+/tasks/
+/RELATORIO_ORQLANG.docx
+/RELATORIO_ORQLANG.md

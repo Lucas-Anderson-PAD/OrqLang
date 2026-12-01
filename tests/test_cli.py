@@ -86,6 +86,16 @@ class TestCLI(unittest.TestCase):
                 self.assertIn("linha", result.stderr)
                 self.assertEqual(output.read_text(encoding="utf-8"), "keep this file")
 
+    def test_delivery_invalid_program_is_rejected(self):
+        invalid_source = REPOSITORY_ROOT / "tests" / "orq" / "invalid" / "programa_invalido.orq"
+
+        result = self.run_cli(invalid_source)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Erro sintático", result.stderr)
+        self.assertIn("token inesperado IMPRIMIR", result.stderr)
+        self.assertFalse((self.root / "out" / "programa_invalido.py").exists())
+
     def test_missing_input_returns_usage_error(self):
         result = self.run_cli(self.root / "missing.orq")
 
